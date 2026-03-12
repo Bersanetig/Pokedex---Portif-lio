@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__logo">
+        <div class="pokeball-icon">
+          <div class="pokeball-icon__top"></div>
+          <div class="pokeball-icon__center"></div>
+          <div class="pokeball-icon__bottom"></div>
+        </div>
+        <h1 class="header__title">Pokédex</h1>
+      </div>
+      <p class="header__sub">Explore todos os Pokémon</p>
+
+      <div class="search-bar" id="searchBar">
+        <div class="search-bar__icon">🔍</div>
+        <input
+          type="text"
+          class="search-bar__input"
+          id="searchInput"
+          placeholder="Buscar por nome ou número..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button class="search-bar__clear hidden" id="searchClear">&times;</button>
+        <div class="search-bar__results" id="searchResults"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="featured" id="featured">
+    <h2 class="section-title"> Destaques</h2>
+    <div class="featured__grid" id="featuredGrid"></div>
+  </section>
+
+  <section class="type-filters">
+    <div class="type-filters__list" id="typeFilters">
+      <button class="type-btn type-btn--active" data-type="all">Todos</button>
+    </div>
+  </section>
+
+  <section class="results-info" id="resultsInfo">
+    <p class="results-info__text" id="resultsText"></p>
+  </section>
+
+  <section class="main-section">
+    <div class="pokemon-grid" id="pokemonGrid"></div>
+  </section>
+
+  <div class="loader" id="loader">
+    <div class="pokeball-spin">
+      <div class="pokeball-spin__top"></div>
+      <div class="pokeball-spin__center"></div>
+      <div class="pokeball-spin__bottom"></div>
+    </div>
+    <p>Carregando Pokémon...</p>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal__close" id="modalClose">&times;</button>
+      <div class="modal__header" id="modalHeader">
+        <button class="modal__nav modal__nav--prev" id="modalPrev">&#10094;</button>
+        <button class="modal__nav modal__nav--next" id="modalNext">&#10095;</button>
+        <span class="modal__id" id="modalId"></span>
+        <h2 class="modal__name" id="modalName"></h2>
+        <img class="modal__img" id="modalImg" alt="">
+      </div>
+      <div class="modal__body">
+        <div class="modal__types" id="modalTypes"></div>
+        <div class="modal__info" id="modalInfo"></div>
+        <div class="modal__stats" id="modalStats"></div>
+        <div class="modal__stats-total">
+          <span>Total</span>
+          <span class="modal__total-value" id="modalTotal"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="scrollTop">▲</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
